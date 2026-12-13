@@ -13,7 +13,7 @@ consistent JSON response format built on
 | Requirement | Version |
 | --- | --- |
 | PHP | 8.3 or newer |
-| Laravel | 11, 12 or 13 (Sanctum 4) |
+| Laravel | 12 or 13 (Sanctum 4) |
 | Database | MySQL or MariaDB |
 
 ## Installation
