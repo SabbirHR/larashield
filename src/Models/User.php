@@ -14,6 +14,9 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements Auditable
 {
     use HasApiTokens, Notifiable, HasRoles, CustomAuditable, SerializesDateWithTimestamp;
+    // Spatie resolves the guard from auth.providers; the package model is not the
+    // app's user model, so state the guard explicitly.
+    protected $guard_name = 'web';
     // Audit log hidden password
     protected $auditExclude = ['password'];
     protected $fillable = ['name', 'email', 'password', 'phone', 'gender', 'user_type', 'status', 'email_verified_at'];

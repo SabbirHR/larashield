@@ -27,6 +27,10 @@ php artisan larashield:install
 policies and traits, adds the auditing package, publishes the Sanctum and
 auditing migrations, then runs the migrations and seeds the default setup.
 
+The package adds its columns (`phone`, `gender`, `user_type`, `status`) to an
+existing `users` table instead of replacing it, so installing into a normal
+Laravel application does not drop your users.
+
 If you prefer to run the steps yourself:
 
 ```bash

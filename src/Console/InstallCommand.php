@@ -20,26 +20,17 @@ class InstallCommand extends Command
         // 2️⃣ Publish Larashield resources
         $this->publishAndMergeConfig();
         $this->stepPublish('Larashield routes', 'larashield-routes');
-        $this->stepPublish('Larashield controllers', 'larashield-controllers');
-        $this->stepPublish('Larashield models', 'larashield-models');
-        $this->stepPublish('Larashield policies', 'larashield-policies');
-        $this->stepPublish('Larashield traits', 'larashield-traits');
+
         // 3️⃣ Install Auditing package
         $this->installAuditingPackage();
 
         // 4️⃣ Publish Auditing config
         $this->publishAuditConfig();
 
-        // 5️⃣ Patch models for auditing
-        $models = [
-            app_path('Models/Larashield/User.php'),
-            app_path('Models/Larashield/PermissionGroup.php'),
-        ];
-
-        // 6️⃣ Publish Auditing migration
+        // 5️⃣ Publish Auditing migration
         $this->createAuditingMigration();
 
-        // 7️⃣ Run all migrations
+        // 6️⃣ Run all migrations
         $this->info('⚙️ Running migrations...');
         Artisan::call('migrate', ['--force' => true]);
         $this->info(Artisan::output());

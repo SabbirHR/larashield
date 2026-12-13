@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
+        if (Schema::hasTable('permission_permission_group')) {
+            return;
+        }
+
         Schema::create('permission_permission_group', function(Blueprint $table) {
             $table->id();
             $table->string('type');

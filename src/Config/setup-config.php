@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // Guard used for roles and permissions created by the seeder
+    'default_guard' => env('LARASHIELD_GUARD', 'web'),
+
     // Default Superadmin credentials
     'superadmin' => [
         'name' => 'Super Admin',
