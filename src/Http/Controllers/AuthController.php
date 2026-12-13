@@ -10,9 +10,9 @@ use Larashield\Http\Requests\UpdateUserProfileRequest;
 use Larashield\Http\Requests\ChangePasswordRequest;
 use Larashield\Models\User;
 use OwenIt\Auditing\Models\Audit;
-use Sabbir\ResponseBuilder\Constants\ApiCodes;
-use Sabbir\ResponseBuilder\Services\ResourceService;
-use Sabbir\ResponseBuilder\Traits\ResponseHelperTrait;
+use Larashield\Support\ResponseBuilder\Constants\ApiCodes;
+use Larashield\Support\ResponseBuilder\Services\ResourceService;
+use Larashield\Support\ResponseBuilder\Traits\ResponseHelperTrait;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class AuthController extends Controller

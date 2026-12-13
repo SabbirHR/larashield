@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Larashield\Models\PermissionGroup;
 use Larashield\Services\PermissionService;
-use Sabbir\ResponseBuilder\Constants\ApiCodes;
-use Sabbir\ResponseBuilder\Services\ResourceService;
-use Sabbir\ResponseBuilder\Traits\ResponseHelperTrait;
+use Larashield\Support\ResponseBuilder\Constants\ApiCodes;
+use Larashield\Support\ResponseBuilder\Services\ResourceService;
+use Larashield\Support\ResponseBuilder\Traits\ResponseHelperTrait;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 

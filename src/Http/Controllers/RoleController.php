@@ -4,9 +4,9 @@ namespace Larashield\Http\Controllers;
 
 use Larashield\Http\Controllers\Controller;
 use Larashield\Http\Requests\RoleRequest;
-use Sabbir\ResponseBuilder\Constants\ApiCodes;
-use Sabbir\ResponseBuilder\Services\ResourceService;
-use Sabbir\ResponseBuilder\Traits\ResponseHelperTrait;
+use Larashield\Support\ResponseBuilder\Constants\ApiCodes;
+use Larashield\Support\ResponseBuilder\Services\ResourceService;
+use Larashield\Support\ResponseBuilder\Traits\ResponseHelperTrait;
 use Spatie\Permission\Models\Role;
 use OwenIt\Auditing\Models\Audit;
 

@@ -5,8 +5,8 @@ namespace Larashield\Http\Controllers;
 use Larashield\Http\Controllers\Controller;
 use Larashield\Models\User;
 use Illuminate\Http\Request;
-use Sabbir\ResponseBuilder\Services\ResourceService;
-use Sabbir\ResponseBuilder\Traits\ResponseHelperTrait;
+use Larashield\Support\ResponseBuilder\Services\ResourceService;
+use Larashield\Support\ResponseBuilder\Traits\ResponseHelperTrait;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Larashield\Http\Requests\UserRequest;
 
