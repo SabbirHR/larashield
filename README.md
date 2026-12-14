@@ -1,5 +1,8 @@
 # Larashield
 
+[![tests](https://github.com/SabbirHR/larashield/actions/workflows/tests.yml/badge.svg)](https://github.com/SabbirHR/larashield/actions/workflows/tests.yml)
+[![Packagist](https://img.shields.io/packagist/v/sabbirhr/larashield)](https://packagist.org/packages/sabbirhr/larashield)
+
 Authentication, authorisation and API scaffolding for Laravel.
 
 Larashield gives a Laravel application a complete starting point for user
@@ -14,7 +17,7 @@ consistent JSON response format built on
 | --- | --- |
 | PHP | 8.3 or newer |
 | Laravel | 12 or 13 (Sanctum 4) |
-| Database | MySQL or MariaDB |
+| Database | MySQL, MariaDB or SQLite |
 
 ## Installation
 
@@ -23,9 +26,10 @@ composer require sabbirhr/larashield
 php artisan larashield:install
 ```
 
-`larashield:install` publishes the configuration, routes, controllers, models,
-policies and traits, adds the auditing package, publishes the Sanctum and
-auditing migrations, then runs the migrations and seeds the default setup.
+`larashield:install` publishes the Sanctum and auditing migrations, publishes
+the package configuration and routes, adds `owen-it/laravel-auditing` to your
+`composer.json` if it is missing, runs the migrations, then seeds the default
+roles, permissions and users.
 
 The package adds its columns (`phone`, `gender`, `user_type`, `status`) to an
 existing `users` table instead of replacing it, so installing into a normal
@@ -34,11 +38,14 @@ Laravel application does not drop your users.
 If you prefer to run the steps yourself:
 
 ```bash
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
 php artisan vendor:publish --tag=larashield-config
 php artisan vendor:publish --tag=larashield-migrations
 php artisan vendor:publish --tag=larashield-routes
 php artisan migrate
 ```
+
+The auditing migration and seed data are handled by `larashield:install`.
 
 ## Configuration
 
@@ -80,7 +87,8 @@ errors:
 {
   "success": true,
   "code": 200,
-  "message": "Login successful.",
+  "locale": "en",
+  "message": "Login successful",
   "data": {
     "user": {},
     "token": "1|..."
@@ -118,7 +126,20 @@ Authorization: Bearer {{auth_token}}
 - Profile update and password change endpoints with validation
 - Audit logging for model changes
 - Standard API response envelope and status codes
-- Installer command that publishes configs, routes, models and migrations
+- Installer command that publishes configs and migrations, then migrates and seeds
+
+## Tests
+
+The suite runs on Orchestra Testbench against SQLite and covers package
+discovery, route and policy registration, the guarded `users` migration,
+registration, login, token revocation and the response envelope:
+
+```bash
+composer update
+vendor/bin/phpunit
+```
+
+GitHub Actions runs the suite on PHP 8.3 and 8.4 against Laravel 12 and 13.
 
 ## Licence
 

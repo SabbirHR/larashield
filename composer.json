@@ -20,17 +20,22 @@
         "issues": "https://github.com/SabbirHR/larashield/issues",
         "source": "https://github.com/SabbirHR/larashield"
     },
-    "autoload": {
-        "psr-4": {
-            "Larashield\\": "src/"
-        }
-    },
     "authors": [
         {
             "name": "MD Sabbir Hossain Rajib",
             "email": "sabbir.hossain.rajib.official@gmail.com"
         }
     ],
+    "autoload": {
+        "psr-4": {
+            "Larashield\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Larashield\\Tests\\": "tests/"
+        }
+    },
     "require": {
         "php": "^8.3",
         "spatie/laravel-permission": "^6.10",
@@ -38,6 +43,10 @@
         "laravel/sanctum": "^4.0",
         "owen-it/laravel-auditing": "^14.0",
         "spatie/laravel-query-builder": "^6.3"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.0"
     },
     "extra": {
         "laravel": {
@@ -48,9 +57,7 @@
         }
     },
     "scripts": {
-        "post-autoload-dump": [
-            "@php artisan package:discover --ansi"
-        ]
+        "test": "vendor/bin/phpunit"
     },
     "config": {
         "sort-packages": true

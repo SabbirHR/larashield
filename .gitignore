@@ -3,3 +3,5 @@
 /.vscode
 /.env
 composer.lock
+/.phpunit.cache
+/.phpunit.result.cache
