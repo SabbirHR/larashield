@@ -1,8 +1,25 @@
 {
     "name": "sabbirhr/larashield",
-    "description": "User, Role, Auth management package with ResponseBuilder and Policies",
+    "description": "Authentication, roles and permissions for Laravel: Sanctum tokens, policies, audit log and a standard API response envelope",
     "type": "library",
     "license": "MIT",
+    "keywords": [
+        "laravel",
+        "authentication",
+        "authorization",
+        "roles",
+        "permissions",
+        "sanctum",
+        "policies",
+        "rest-api",
+        "api",
+        "laravel-package"
+    ],
+    "homepage": "https://github.com/SabbirHR/larashield",
+    "support": {
+        "issues": "https://github.com/SabbirHR/larashield/issues",
+        "source": "https://github.com/SabbirHR/larashield"
+    },
     "autoload": {
         "psr-4": {
             "Larashield\\": "src/"
@@ -10,8 +27,8 @@
     },
     "authors": [
         {
-            "name": "SabbirHR",
-            "email": "sabbirhossen860@gmail.com"
+            "name": "MD Sabbir Hossain Rajib",
+            "email": "sabbir.hossain.rajib.official@gmail.com"
         }
     ],
     "require": {
@@ -35,12 +52,9 @@
             "@php artisan package:discover --ansi"
         ]
     },
-    "keywords": [
-        "laravel",
-        "rest-api",
-        "roles",
-        "permissions",
-        "authentication",
-        "api"
-    ]
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
